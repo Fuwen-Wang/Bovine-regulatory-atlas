@@ -6,8 +6,7 @@
 #=============================================================
 #!/bin/bash
 
-awk 'BEGIN{OFS="\t"; prev_chr=""}$1!=prev{print ""; prev=$1; printf "%s\t", $1; printf "%s\t", $3} $1==prev{printf "%s\t",$3}END{print ""}' \
-/storage/public/home/2022060229/reference/02.ARS-UCD1.2/ARS_MboI.bed | sed "s/\t\n/\n/" | sed "/^$/d" > /storage/public/home/2022060229/reference/02.ARS-UCD1.2/ARS1.2_resfrag.juicebox
+awk 'BEGIN{OFS="\t"; prev_chr=""}$1!=prev{print ""; prev=$1; printf "%s\t", $1; printf "%s\t", $3} $1==prev{printf "%s\t",$3}END{print ""}' ARS_MboI.bed | sed "s/\t\n/\n/" | sed "/^$/d" > ARS1.2_resfrag.juicebox
 
 #allvalidpairs 2 Medium format
 awk '{$4=$4!="+"; $7=$7!="+"; \
@@ -18,7 +17,7 @@ $path/${sample}.allValidPairs | \
 LANG=C sort -T $temp -k3,3d -k7,7d -S 80% --parallel=6 > ${sample}.MediumFormat.ValidPairs
 
 ##to .hic
-java -jar uicer_tools.jar pre -q 30 \
+java -jar juicer_tools.jar pre -q 30 \
 	-f ~/reference/02.ARS-UCD1.2/ARS1.2_resfrag.juicebox \
 	-r 5000,10000,20000,40000,100000 -j 8 -k KR -d \
 	${sample}.MediumFormat.ValidPairs \
